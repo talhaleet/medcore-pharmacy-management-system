@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
@@ -14,7 +14,8 @@ const navItems = [
 export default function AppLayout() {
   const { user, logout, posCart } = useAuth();
   const navigate = useNavigate();
-  const [mobileMenu, setMobileMenu] = useState(false);
+  const location = useLocation();
+  const currentPage = navItems.find((item) => item.to === location.pathname)?.label.split(' (')[0] || 'Dashboard';
 
   const handleLogout = () => {
     logout();
@@ -70,14 +71,14 @@ export default function AppLayout() {
         {/* Topbar (mobile menu toggle + quick user badge) */}
         <header className="bg-white border-bottom px-3 px-lg-4 py-2 d-flex align-items-center justify-content-between no-print">
           <div className="d-flex align-items-center gap-2">
-            <button
-              className="btn btn-light border d-lg-none"
-              onClick={() => setMobileMenu(!mobileMenu)}
-              aria-label="Menu"
-            >
-              <i className="bi bi-list fs-5"></i>
-            </button>
-            <span className="fw-semibold d-lg-none">MedCore Pharmacy</span>
+            <div className="d-lg-none">
+              <span className="fw-semibold d-block">{currentPage}</span>
+              <small className="text-secondary">MedCore Pharmacy</small>
+            </div>
+            <div className="d-none d-lg-block">
+              <span className="fw-semibold">{currentPage}</span>
+              <small className="text-secondary ms-2">Pharmacy operations</small>
+            </div>
           </div>
           <div className="d-flex align-items-center gap-3">
             <span className="badge bg-brand-soft text-brand border px-3 py-2 rounded-pill">
@@ -89,26 +90,16 @@ export default function AppLayout() {
           </div>
         </header>
 
-        {/* Mobile Drawer */}
-        {mobileMenu && (
-          <div className="bg-white border-bottom p-3 d-lg-none no-print">
-            <div className="d-flex flex-column gap-1">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileMenu(false)}
-                  className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
-                >
-                  <i className={`bi ${item.icon}`}></i>
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
-            </div>
-          </div>
-        )}
+        <nav className="mobile-nav d-lg-none no-print" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <NavLink key={item.to} to={item.to} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+              <i className={`bi ${item.icon}`} aria-hidden="true"></i>
+              <span>{item.label.split(' (')[0]}</span>
+            </NavLink>
+          ))}
+        </nav>
 
-        <main className="p-3 p-lg-4 flex-grow-1">
+        <main className="flex-grow-1">
           <Outlet />
         </main>
       </div>

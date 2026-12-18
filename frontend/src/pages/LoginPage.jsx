@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
+import SiteFooter from '../components/SiteFooter';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -31,10 +32,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#f8fafc' }}>
+    <div className="min-vh-100 d-flex flex-column auth-page">
       <PublicNavbar />
-      <div className="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
-        <div className="clean-card p-4 p-md-5 w-100" style={{ maxWidth: 430 }}>
+      <main className="container flex-grow-1 d-flex align-items-center justify-content-center py-5 auth-content">
+        <div className="clean-card auth-card p-4 p-md-5 w-100" style={{ maxWidth: 430 }}>
           <div className="text-center mb-4">
             <h3 className="fw-bold mb-1">Sign In</h3>
             <p className="text-secondary small mb-0">Access your MedCore Pharmacy workspace</p>
@@ -95,7 +96,8 @@ export default function LoginPage() {
             New here? <Link to="/signup" className="text-brand fw-medium text-decoration-none">Create an account</Link>
           </p>
         </div>
-      </div>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
+import SiteFooter from '../components/SiteFooter';
 import { apiRequest } from '../api';
 
 export default function ForgotPasswordPage() {
@@ -51,10 +52,10 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#f8fafc' }}>
+    <div className="min-vh-100 d-flex flex-column auth-page">
       <PublicNavbar />
-      <div className="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
-        <div className="clean-card p-4 p-md-5 w-100" style={{ maxWidth: 430 }}>
+      <main className="container flex-grow-1 d-flex align-items-center justify-content-center py-5 auth-content">
+        <div className="clean-card auth-card p-4 p-md-5 w-100" style={{ maxWidth: 430 }}>
           <div className="text-center mb-4">
             <h3 className="fw-bold mb-1">Reset Password</h3>
             <p className="text-secondary small mb-0">
@@ -127,7 +128,8 @@ export default function ForgotPasswordPage() {
             <Link to="/login" className="text-brand text-decoration-none">Back to Sign In</Link>
           </p>
         </div>
-      </div>
+      </main>
+      <SiteFooter />
     </div>
   );
 }
