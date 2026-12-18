@@ -2,19 +2,23 @@
 
 A full-stack **Pharmacy Management System** built with **React (Vite + Bootstrap 5)**, **FastAPI (Python)**, and **Neon PostgreSQL**. Designed around clean Human-Computer Interaction (HCI) principles, mobile-first responsiveness, and the complete five-stage retail pharmacy workflow (**SP1–SP5**).
 
----
+## <p align="center">
+  <img src="assets/banner.png" alt="MedCore Pharmacy Management System" width="100%" />
+</p>
 
-<img src="assets/banner.png">
+---
 
 ## Features
 
 ### Public Pages
+
 - **Home / Hero Page:** Modern retail pharmacy overview with clinical photography and quick access to core workflows.
 - **Sign Up & Sign In:** Role-based accounts (`Administrator`, `Pharmacist`, `Cashier`) secured with PBKDF2-SHA256 password hashing and JWT authentication.
 - **Forgot Password (OTP):** Two-step email verification using a 6-digit OTP sent via Gmail SMTP.
 - **Contact Us:** Saves customer/support messages to PostgreSQL and sends real-time email notifications.
 
 ### Core Pharmacy Workflows (SP1–SP5)
+
 1. **SP1 — Stock & Expiry Verification (FEFO):** Real-time medicine search by name, generic salt, or SKU; automatic First-Expired, First-Out (FEFO) batch ordering; generic alternative suggestions; 1-click expired batch quarantine; unavailable medicine logging; and direct 1-click handoff to POS billing.
 2. **SP2 — Sales & Billing (POS):** Point-of-sale cart with automatic subtotal, discount, and tax calculation; Cash, Card, and QR payment modes; automatic FEFO stock deduction; and printable itemized invoices.
 3. **SP3 — Low Stock & Near-Expiry Monitor:** Live dual-panel watchlist flagging expired batches, <=30-day critical batches, <=60-day near-expiry batches, and low-stock items below reorder thresholds.
@@ -25,12 +29,12 @@ A full-stack **Pharmacy Management System** built with **React (Vite + Bootstrap
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 18, Vite, React Router v6, Bootstrap 5, Bootstrap Icons |
-| **Backend** | FastAPI, Uvicorn, SQLAlchemy 2.0, Pydantic, Python-JOSE (JWT) |
-| **Database** | PostgreSQL (Neon Cloud Serverless) |
-| **Email Service** | Gmail SMTP (`smtplib` with STARTTLS App Password) |
+| Layer             | Technology                                                    |
+| :---------------- | :------------------------------------------------------------ |
+| **Frontend**      | React 18, Vite, React Router v6, Bootstrap 5, Bootstrap Icons |
+| **Backend**       | FastAPI, Uvicorn, SQLAlchemy 2.0, Pydantic, Python-JOSE (JWT) |
+| **Database**      | PostgreSQL (Neon Cloud Serverless)                            |
+| **Email Service** | Gmail SMTP (`smtplib` with STARTTLS App Password)             |
 
 ---
 
@@ -103,11 +107,11 @@ npm run dev
 
 ## Demo Accounts (Pre-Seeded)
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Administrator / Owner** | `admin@pharmacy.com` | `admin123` |
-| **Pharmacist** | `pharmacist@pharmacy.com` | `pharma123` |
-| **Sales Staff / Cashier** | `cashier@pharmacy.com` | `cashier123` |
+| Role                      | Email                     | Password     |
+| :------------------------ | :------------------------ | :----------- |
+| **Administrator / Owner** | `admin@pharmacy.com`      | `admin123`   |
+| **Pharmacist**            | `pharmacist@pharmacy.com` | `pharma123`  |
+| **Sales Staff / Cashier** | `cashier@pharmacy.com`    | `cashier123` |
 
 ---
 
