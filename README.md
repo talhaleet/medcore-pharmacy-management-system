@@ -4,6 +4,8 @@ A full-stack **Pharmacy Management System** built with **React (Vite + Bootstrap
 
 ---
 
+<img src="assets/banner.png">
+
 ## Features
 
 ### Public Pages
