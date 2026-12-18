@@ -24,12 +24,14 @@ export default function PublicNavbar() {
           className="navbar-toggler border-0"
           type="button"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={open}
+          aria-controls="public-navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div className={`collapse navbar-collapse ${open ? 'show' : ''}`}>
+        <div id="public-navigation" className={`collapse navbar-collapse ${open ? 'show' : ''}`}>
           <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
             <li className="nav-item">
               <Link
