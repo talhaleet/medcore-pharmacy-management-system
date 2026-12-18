@@ -13,7 +13,19 @@ export default function DashboardPage() {
   }, []);
 
   if (error) return <div className="alert alert-danger">{error}</div>;
-  if (!data) return <div className="text-secondary py-5 text-center">Loading dashboard...</div>;
+  if (!data) {
+    return (
+      <div className="dashboard-loading" role="status" aria-live="polite" aria-label="Loading dashboard data">
+        <span className="text-secondary small">Loading your pharmacy overview…</span>
+        <div className="row g-3" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="col-6 col-md-4 col-xl-2"><div className="loading-skeleton" /></div>
+          ))}
+        </div>
+        <div className="loading-skeleton" style={{ minHeight: 240 }} aria-hidden="true" />
+      </div>
+    );
+  }
 
   const { kpis, recent_sales } = data;
   const cards = [
