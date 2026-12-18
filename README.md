@@ -2,11 +2,11 @@
 
 A full-stack **Pharmacy Management System** built with **React (Vite + Bootstrap 5)**, **FastAPI (Python)**, and **Neon PostgreSQL**. Designed around clean Human-Computer Interaction (HCI) principles, mobile-first responsiveness, and the complete five-stage retail pharmacy workflow (**SP1–SP5**).
 
-## <p align="center">
+---
+
+<p align="center">
   <img src="assets/banner.png" alt="MedCore Pharmacy Management System" width="100%" />
 </p>
-
----
 
 ## Features
 
