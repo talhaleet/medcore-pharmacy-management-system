@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
+import SiteFooter from '../components/SiteFooter';
 
 const modules = [
   { icon: 'bi-search', title: 'Stock & Expiry (FEFO)', desc: 'Verify batch stock, check earliest valid expiry, and offer generic alternatives.' },
@@ -103,17 +104,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-4 bg-white border-top mt-auto">
-        <div className="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
-          <div>© {new Date().getFullYear()} MedCore Pharmacy Management System.</div>
-          <div className="d-flex gap-3">
-            <Link to="/login" className="text-decoration-none text-secondary">Sign In</Link>
-            <Link to="/signup" className="text-decoration-none text-secondary">Sign Up</Link>
-            <Link to="/contact" className="text-decoration-none text-secondary">Contact Us</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

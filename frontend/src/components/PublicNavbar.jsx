@@ -13,7 +13,7 @@ export default function PublicNavbar() {
         <Link className="navbar-brand fw-bold d-flex align-items-center gap-2 text-dark" to="/">
           <span
             className="d-inline-flex align-items-center justify-content-center rounded-3 text-white"
-            style={{ width: 34, height: 34, backgroundColor: '#0f766e' }}
+            style={{ width: 34, height: 34, backgroundColor: '#087f73' }}
           >
             <i className="bi bi-capsule-pill"></i>
           </span>

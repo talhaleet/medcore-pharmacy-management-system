@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PublicNavbar from '../components/PublicNavbar';
+import SiteFooter from '../components/SiteFooter';
 import { apiRequest } from '../api';
 
 export default function ContactPage() {
@@ -28,9 +29,9 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#f8fafc' }}>
+    <div className="min-vh-100 d-flex flex-column bg-light">
       <PublicNavbar />
-      <div className="container py-5">
+      <main className="container py-5 flex-grow-1">
         <div className="row g-4 justify-content-center">
           <div className="col-lg-4">
             <div className="clean-card p-4 h-100">
@@ -109,7 +110,8 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
+      <SiteFooter />
     </div>
   );
 }
